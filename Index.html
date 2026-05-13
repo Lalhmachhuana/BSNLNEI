@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTTH Performance Report - NE-I Circle FY 2025-26</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Top Performers Section */
+        .top-performers {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .performer-card {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 15px 20px;
+            flex: 1;
+            min-width: 280px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 1px solid #dee2e6;
+        }
+
+        .performer-card h3 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #ffc107;
+            padding-bottom: 8px;
+        }
+
+        .performer-list {
+            list-style: none;
+        }
+
+        .performer-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #495057;
+        }
+
+        .performer-list li:last-child {
+            border-bottom: none;
+        }
+
+        .performer-name {
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .performer-value {
+            background: #ffc107;
+            color: #2c3e50;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .ssa-performers {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #dee2e6;
+        }
+
+        .stat {
+            color: #495057;
+            font-size: 0.85rem;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .expand-all-btn, .collapse-all-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.3s;
+        }
+
+        .collapse-all-btn {
+            background: #dc3545;
+            margin-left: 10px;
+        }
+
+        .expand-all-btn:hover {
+            background: #218838;
+        }
+
+        .collapse-all-btn:hover {
+            background: #c82333;
+        }
+
+        /* Mind Map Container */
+        .mindmap {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            max-height: 65vh;
+            overflow-y: auto;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        /* SSA Level (Root) */
+        .ssa-node {
+            background: #fff;
+            border-radius: 15px;
+            padding: 15px;
+            min-width: 350px;
+            max-width: 450px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 1px solid #dee2e6;
+            transition: transform 0.3s ease;
+        }
+
+        .ssa-node:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .ssa-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ssa-header:hover {
+            opacity: 0.95;
+        }
+
+        .ssa-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .ssa-sum {
+            background: #ffd700;
+            color: #333;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .ssa-count {
+            background: rgba(255,255,255,0.3);
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+        }
+
+        .toggle-icon {
+            font-size: 0.8rem;
+            color: #fff;
+            margin-left: 8px;
+        }
+
+        /* BBM Level */
+        .bbm-list {
+            margin-left: 12px;
+            border-left: 2px solid #dee2e6;
+            padding-left: 12px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .bbm-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .bbm-node {
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .bbm-header {
+            padding: 10px 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            transition: background 0.3s ease;
+            background: #fff;
+        }
+
+        .bbm-header:hover {
+            background: #e9ecef;
+        }
+
+        .bbm-name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.85rem;
+            word-break: break-word;
+            flex: 1;
+        }
+
+        .bbm-sum {
+            background: #28a745;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .bbm-count {
+            background: rgba(40,167,69,0.2);
+            color: #28a745;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+
+        /* Franchisee Level */
+        .franchisee-list {
+            margin-left: 12px;
+            border-left: 2px solid #dee2e6;
+            padding-left: 12px;
+        }
+
+        .franchisee-node {
+            background: #fff;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+        }
+
+        .franchisee-header {
+            padding: 8px 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            transition: background 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .franchisee-header:hover {
+            background: #e9ecef;
+        }
+
+        .franchisee-name {
+            font-weight: 500;
+            color: #495057;
+            font-size: 0.75rem;
+            word-break: break-word;
+            flex: 1;
+        }
+
+        .franchisee-sum {
+            background: #ff9800;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+
+        .franchisee-count {
+            background: rgba(255,152,0,0.2);
+            color: #ff9800;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.6rem;
+            font-weight: bold;
+        }
+
+        /* OLTE Level */
+        .olte-list {
+            margin-left: 12px;
+            border-left: 1px solid #dee2e6;
+            padding-left: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .olte-node {
+            background: #fff;
+            border-radius: 6px;
+            margin-bottom: 4px;
+            padding: 5px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .olte-node:hover {
+            background: #e3f2fd;
+            transform: translateX(3px);
+        }
+
+        .olte-ip {
+            font-family: 'Courier New', monospace;
+            font-size: 0.7rem;
+            color: #6c757d;
+            word-break: break-all;
+            flex: 1;
+        }
+
+        .olte-sum {
+            background: #dc3545;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+
+        /* Collapsed state */
+        .collapsed > .bbm-list,
+        .collapsed > .franchisee-list,
+        .collapsed > .olte-list {
+            display: none;
+        }
+
+        /* Scrollbar */
+        .mindmap::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .mindmap::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+
+        .mindmap::-webkit-scrollbar-thumb {
+            background: #adb5bd;
+            border-radius: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .ssa-node {
+                min-width: 280px;
+            }
+            .ssa-title {
+                font-size: 1rem;
+            }
+            .top-performers {
+                flex-direction: column;
+            }
+        }
+
+        .performer-list li:first-child .performer-name::before {
+            content: "🥇 ";
+        }
+        .performer-list li:nth-child(2) .performer-name::before {
+            content: "🥈 ";
+        }
+        .performer-list li:nth-child(3) .performer-name::before {
+            content: "🥉 ";
+        }
+        
+        .loading {
+            text-align: center;
+            color: #6c757d;
+            padding: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📡 FTTH Performance Report of NE-I Circle in FY 2025-26</h1>
+        <div class="subtitle">Grouped by SSA → Name of BBM → Franchisee → OLTE | Total NETCONNS & OLTE Count shown at each level</div>
+        
+        <div class="top-performers" id="topPerformers">
+            <div class="performer-card">
+                <h3>🏆 Top 3 BBMs (Overall)</h3>
+                <ul class="performer-list" id="topBBMsOverall">Loading...</ul>
+            </div>
+            <div class="performer-card">
+                <h3>🏆 Top 3 Franchisees (Overall)</h3>
+                <ul class="performer-list" id="topFranchiseesOverall">Loading...</ul>
+            </div>
+            <div class="performer-card ssa-performers">
+                <h3>🏆 Top 3 BBMs by SSA</h3>
+                <div id="topBBMsBySSA">Loading...</div>
+            </div>
+        </div>
+        
+        <div class="stats-bar" id="statsBar">
+            <div class="stat">📋 Loading data...</div>
+        </div>
+        
+        <div class="mindmap" id="mindmap">
+            <div class="loading">🔄 Loading mind map...</div>
+        </div>
+    </div>
+
+    <script>
+        // Data from Python processing
+        const hierarchyData = {"MGH": {"SAAR PHILIP MUKHIM": {"(No Franchisee)": [{"olte": "10.0.157.122", "netconns": 0}, {"olte": "10.0.157.162", "netconns": 0}, {"olte": "10.0.157.34", "netconns": 0}, {"olte": "10.215.87.142", "netconns": 2}], "william_mlmgh": [{"olte": "10.214.87.40", "netconns": -9}, {"olte": "10.214.87.41", "netconns": 0}, {"olte": "10.214.87.45", "netconns": 0}], "sanjiedkyn_mlmgh": [{"olte": "10.215.87.101", "netconns": -2}, {"olte": "10.215.87.23", "netconns": -20}, {"olte": "10.215.87.27", "netconns": -23}], "ready_mlmgh": [{"olte": "10.215.87.131", "netconns": 7}, {"olte": "10.215.87.84", "netconns": -28}, {"olte": "10.215.87.87", "netconns": -37}, {"olte": "10.215.87.88", "netconns": -1}, {"olte": "10.215.87.98", "netconns": -2}]}, "BANLUMLANG SANGLYNE BASAN": {"(No Franchisee)": [{"olte": "10.0.157.42", "netconns": 0}, {"olte": "10.0.157.66", "netconns": 0}, {"olte": "10.230.188.103", "netconns": -11}], "william_mlmgh": [{"olte": "10.214.87.38", "netconns": -1}, {"olte": "10.214.87.39", "netconns": -1}, {"olte": "10.214.87.44", "netconns": 0}, {"olte": "10.214.87.5", "netconns": -4}, {"olte": "10.214.87.6", "netconns": -4}], "massar_mlmgh": [{"olte": "10.215.87.107", "netconns": 28}], "ongyee_m1mgh": [{"olte": "10.215.87.112", "netconns": 4}, {"olte": "10.215.87.113", "netconns": 12}, {"olte": "10.215.87.117", "netconns": 1}], "techdyrect_mlmgh": [{"olte": "10.215.87.83", "netconns": 3}, {"olte": "10.215.87.94", "netconns": 62}]}, "SANTHOSHKUMAR KSHEERASAGAR": {"prime_mlmgh": [{"olte": "10.210.135.10", "netconns": 2}, {"olte": "10.210.135.103", "netconns": 39}, {"olte": "10.210.135.105", "netconns": 10}, {"olte": "10.210.135.111", "netconns": 1}, {"olte": "10.210.135.112", "netconns": 7}, {"olte": "10.210.135.115", "netconns": 0}, {"olte": "10.210.135.118", "netconns": 1}, {"olte": "10.210.135.13", "netconns": 9}, {"olte": "10.210.135.132", "netconns": 21}, {"olte": "10.210.135.133", "netconns": 0}, {"olte": "10.210.135.14", "netconns": 1}, {"olte": "10.210.135.34", "netconns": 0}, {"olte": "10.210.135.55", "netconns": 50}, {"olte": "10.210.135.67", "netconns": 15}, {"olte": "10.210.135.68", "netconns": 20}, {"olte": "10.210.135.69", "netconns": 15}, {"olte": "10.210.135.87", "netconns": 2}, {"olte": "10.210.135.90", "netconns": 0}, {"olte": "10.210.135.94", "netconns": 28}, {"olte": "10.210.135.96", "netconns": 0}, {"olte": "10.210.135.97", "netconns": 11}], "techdyrect_mlmgh": [{"olte": "10.210.135.100", "netconns": 4}], "kiran_mlmgh": [{"olte": "10.210.135.33", "netconns": -32}, {"olte": "10.210.135.76", "netconns": 39}], "william_mlmgh": [{"olte": "10.214.87.64", "netconns": -1}], "(No Franchisee)": [{"olte": "10.230.188.52", "netconns": -11}]}, "LALAN SINGH": {"prime_mlmgh": [{"olte": "10.210.135.119", "netconns": 4}], "techdyrect_mlmgh": [{"olte": "10.210.135.75", "netconns": 89}], "(No Franchisee)": [{"olte": "10.230.181.22", "netconns": 42}]}, "MAITLYNTI LYNGKHOI": {"nongkhlaw_mlmgh": [{"olte": "10.211.87.2", "netconns": -7}], "william_mlmgh": [{"olte": "10.214.87.47", "netconns": 0}], "ongyee_m1mgh": [{"olte": "10.215.87.127", "netconns": 31}, {"olte": "10.215.87.159", "netconns": 1}, {"olte": "10.215.87.186", "netconns": 46}, {"olte": "10.215.87.40", "netconns": 44}], "sanjiedkyn_mlmgh": [{"olte": "10.215.87.154", "netconns": 0}, {"olte": "10.215.87.24", "netconns": 4}, {"olte": "10.215.87.80", "netconns": 14}, {"olte": "10.215.87.82", "netconns": 34}], "tkbani_mlmgh": [{"olte": "10.215.87.70", "netconns": 6}]}, "BISWAJIT BAIDYA": {"william_mlmgh": [{"olte": "10.214.87.11", "netconns": -8}, {"olte": "10.214.87.2", "netconns": -2}, {"olte": "10.214.87.30", "netconns": -2}, {"olte": "10.214.87.4", "netconns": -4}], "techdyrect_mlmgh": [{"olte": "10.215.87.106", "netconns": 1}, {"olte": "10.215.87.115", "netconns": 18}, {"olte": "10.215.87.128", "netconns": 10}, {"olte": "10.215.87.13", "netconns": -22}, {"olte": "10.215.87.130", "netconns": 56}, {"olte": "10.215.87.133", "netconns": 0}, {"olte": "10.215.87.20", "netconns": -22}, {"olte": "10.215.87.22", "netconns": -20}, {"olte": "10.215.87.28", "netconns": 19}, {"olte": "10.215.87.42", "netconns": -6}, {"olte": "10.215.87.46", "netconns": -5}, {"olte": "10.215.87.65", "netconns": -23}, {"olte": "10.215.87.93", "netconns": 2}], "sanjiedkyn_mlmgh": [{"olte": "10.215.87.116", "netconns": 7}], "ongyee_m1mgh": [{"olte": "10.215.87.120", "netconns": 63}, {"olte": "10.215.87.184", "netconns": 10}, {"olte": "10.215.87.185", "netconns": 50}], "ssnet_mlmgh": [{"olte": "10.215.87.14", "netconns": -16}, {"olte": "10.215.87.16", "netconns": 6}, {"olte": "10.215.87.18", "netconns": 0}, {"olte": "10.215.87.21", "netconns": -21}]}, "BAKHAINBOR NONGSIEJ": {"sanjiedkyn_mlmgh": [{"olte": "10.214.87.24", "netconns": -2}], "tkbani_mlmgh": [{"olte": "10.215.87.89", "netconns": 18}]}, "BOLIN SAIKIA": {"william_mlmgh": [{"olte": "10.214.87.26", "netconns": 0}, {"olte": "10.214.87.27", "netconns": -13}, {"olte": "10.214.87.7", "netconns": -4}], "nongkhlaw_mlmgh": [{"olte": "10.215.87.108", "netconns": -1}], "ongyee_m1mgh": [{"olte": "10.215.87.121", "netconns": 17}, {"olte": "10.215.87.125", "netconns": 68}, {"olte": "10.215.87.126", "netconns": 15}, {"olte": "10.215.87.135", "netconns": 20}, {"olte": "10.215.87.182", "netconns": 98}, {"olte": "10.215.87.41", "netconns": -20}, {"olte": "10.215.87.72", "netconns": -19}, {"olte": "10.215.87.73", "netconns": -41}, {"olte": "10.215.87.81", "netconns": -20}, {"olte": "10.215.87.91", "netconns": -20}, {"olte": "10.215.87.92", "netconns": -6}], "techdyrect_mlmgh": [{"olte": "10.215.87.124", "netconns": 7}, {"olte": "10.215.87.155", "netconns": 20}, {"olte": "10.215.87.66", "netconns": -18}, {"olte": "10.215.87.71", "netconns": 7}], "sanjiedkyn_mlmgh": [{"olte": "10.215.87.129", "netconns": 10}, {"olte": "10.215.87.30", "netconns": -13}, {"olte": "10.215.87.32", "netconns": -8}], "ssnet_mlmgh": [{"olte": "10.215.87.15", "netconns": -23}, {"olte": "10.215.87.17", "netconns": -16}]}, "SHIVUNDU VATS": {"ssnet_mlmgh": [{"olte": "10.215.87.102", "netconns": -5}], "ongyee_m1mgh": [{"olte": "10.215.87.122", "netconns": 4}, {"olte": "10.215.87.56", "netconns": 4}], "techdyrect_mlmgh": [{"olte": "10.215.87.156", "netconns": 31}, {"olte": "10.215.87.95", "netconns": 0}, {"olte": "10.215.87.99", "netconns": 10}], "sanjiedkyn_mlmgh": [{"olte": "10.215.87.26", "netconns": 1}, {"olte": "10.215.87.79", "netconns": -2}]}, "RANGJOP KHARRUBON": {"ongyee_m1mgh": [{"olte": "10.215.87.188", "netconns": 7}], "sanjiedkyn_mlmgh": [{"olte": "10.215.87.19", "netconns": -2}]}, "LEONARD M MAWKHLIENG": {"(No Franchisee)": [{"olte": "10.216.14.195", "netconns": 0}, {"olte": "10.216.14.196", "netconns": 0}, {"olte": "10.230.180.21", "netconns": 1}, {"olte": "10.230.180.23", "netconns": 0}, {"olte": "10.230.180.24", "netconns": -8}, {"olte": "10.230.188.101", "netconns": -4}, {"olte": "10.230.188.102", "netconns": -6}, {"olte": "10.230.188.106", "netconns": -9}, {"olte": "10.230.188.51", "netconns": -15}, {"olte": "10.230.188.53", "netconns": -2}]}}, "MZM": {"K LALLAWMSANGA": {"(No Franchisee)": [{"olte": "10.0.158.194", "netconns": 0}], "mmenterprise_mzmzm": [{"olte": "10.215.236.112", "netconns": 100}], "tluangi_mzmzm": [{"olte": "10.215.236.59", "netconns": 6}]}, "ZOKIMA": {"(No Franchisee)": [{"olte": "10.0.158.90", "netconns": 0}, {"olte": "10.216.14.100", "netconns": 8}, {"olte": "10.230.189.54", "netconns": 2}, {"olte": "10.230.189.55", "netconns": -9}], "pczonunsanga_mzmzm": [{"olte": "10.211.236.3", "netconns": -10}, {"olte": "10.215.236.52", "netconns": -28}, {"olte": "10.215.236.54", "netconns": 4}, {"olte": "10.215.236.67", "netconns": 9}, {"olte": "10.215.236.7", "netconns": -26}, {"olte": "10.215.236.77", "netconns": 6}], "laltlanhlua_mzmzm": [{"olte": "10.215.236.10", "netconns": 8}, {"olte": "10.215.236.44", "netconns": -3}, {"olte": "10.215.236.8", "netconns": 15}], "zohmingliana_mzmzm": [{"olte": "10.215.236.11", "netconns": -23}, {"olte": "10.215.236.53", "netconns": -10}, {"olte": "10.215.236.69", "netconns": -11}], "lalhmangaiha_mzmzm": [{"olte": "10.215.236.12", "netconns": -20}], "albert_mzmzm": [{"olte": "10.215.236.17", "netconns": -16}, {"olte": "10.215.236.35", "netconns": -1}, {"olte": "10.215.236.58", "netconns": -6}], "ramfangzauva_mzmzm": [{"olte": "10.215.236.2", "netconns": -19}, {"olte": "10.215.236.63", "netconns": 3}], "vanlalruatpuiab_mzmzm": [{"olte": "10.215.236.3", "netconns": 15}, {"olte": "10.215.236.36", "netconns": 7}], "lalsawta_mzmzm": [{"olte": "10.215.236.4", "netconns": -25}, {"olte": "10.215.236.49", "netconns": -15}], "lalrimawia_mzmzm": [{"olte": "10.215.236.43", "netconns": -7}, {"olte": "10.215.236.48", "netconns": -12}, {"olte": "10.215.236.68", "netconns": -7}, {"olte": "10.215.236.9", "netconns": -8}], "lalrindki_mzmzm": [{"olte": "10.215.236.47", "netconns": -7}, {"olte": "10.215.236.6", "netconns": -21}, {"olte": "10.215.236.71", "netconns": 2}, {"olte": "10.215.236.72", "netconns": -10}], "zodingliana_mzmzm": [{"olte": "10.215.236.5", "netconns": -16}, {"olte": "10.215.236.70", "netconns": -6}]}, "B LALNUNSIAMA": {"(No Franchisee)": [{"olte": "10.0.159.138", "netconns": 0}, {"olte": "10.0.159.146", "netconns": 0}, {"olte": "10.0.159.154", "netconns": 0}], "larlo_mzmzm": [{"olte": "10.215.236.39", "netconns": -7}, {"olte": "10.215.236.64", "netconns": -3}]}, "K L LALBIAKCHAMA": {"(No Franchisee)": [{"olte": "10.0.159.18", "netconns": 0}], "vlhvision_mzmzm": [{"olte": "10.215.236.110", "netconns": -29}, {"olte": "10.215.236.38", "netconns": -19}, {"olte": "10.215.236.76", "netconns": 0}], "hnamte_mzmzm": [{"olte": "10.215.236.111", "netconns": -14}, {"olte": "10.215.236.60", "netconns": -9}]}, "CROSANGZUALA": {"(No Franchisee)": [{"olte": "10.215.236.113", "netconns": 42}]}, "VIJAYA BHASKAR GUDDITI": {"nsvcabletv_n1mzm": [{"olte": "10.215.236.78", "netconns": 18}], "(No Franchisee)": [{"olte": "10.215.236.80", "netconns": 40}]}}, "TRP": {"KAMLESH KUMAR YADAV": {"(No Franchisee)": [{"olte": "10.0.227.202", "netconns": 6}, {"olte": "10.0.227.210", "netconns": 0}, {"olte": "10.0.227.218", "netconns": 7}, {"olte": "10.0.227.226", "netconns": 0}, {"olte": "10.0.227.234", "netconns": 0}, {"olte": "10.0.227.242", "netconns": 1}, {"olte": "10.215.158.191", "netconns": 38}], "mtsonsent_trtrp": [{"olte": "10.210.27.14", "netconns": 0}], "kallol_trtrp": [{"olte": "10.214.158.14", "netconns": 0}, {"olte": "10.215.158.177", "netconns": 4}, {"olte": "10.215.158.41", "netconns": -4}, {"olte": "10.215.158.67", "netconns": -8}, {"olte": "10.215.158.88", "netconns": -4}], "biswanath_trtrp": [{"olte": "10.215.158.107", "netconns": 0}], "ssdigital_trtrp": [{"olte": "10.215.158.115", "netconns": -9}, {"olte": "10.215.158.121", "netconns": 0}, {"olte": "10.215.158.141", "netconns": 0}], "majumder_trtrp": [{"olte": "10.215.158.89", "netconns": -21}], "newprab_trtrp": [{"olte": "10.215.158.91", "netconns": -36}]}, "PARAMITA DEBBARMA": {"(No Franchisee)": [{"olte": "10.0.228.106", "netconns": 0}, {"olte": "10.0.228.114", "netconns": 1}, {"olte": "10.0.228.122", "netconns": 2}, {"olte": "10.0.228.130", "netconns": 4}, {"olte": "10.0.228.90", "netconns": 3}, {"olte": "10.0.228.98", "netconns": 0}], "supriya_trtrp": [{"olte": "10.210.27.10", "netconns": 3}, {"olte": "10.210.27.9", "netconns": 12}, {"olte": "10.215.158.135", "netconns": -27}, {"olte": "10.215.158.182", "netconns": 0}], "sumitbiswas_trtrp": [{"olte": "10.215.158.103", "netconns": -2}, {"olte": "10.215.158.109", "netconns": -10}, {"olte": "10.215.158.60", "netconns": -11}], "haradhan_trtrp": [{"olte": "10.215.158.148", "netconns": 0}, {"olte": "10.215.158.44", "netconns": 10}], "arabinda_trtrp": [{"olte": "10.215.158.159", "netconns": 0}]}, "SHASHANK KUMAR": {"(No Franchisee)": [{"olte": "10.0.228.162", "netconns": 3}, {"olte": "10.0.228.170", "netconns": 0}, {"olte": "10.0.228.178", "netconns": 0}], "sarma_trtrp": [{"olte": "10.210.27.18", "netconns": 25}, {"olte": "10.211.158.4", "netconns": -4}, {"olte": "10.215.158.111", "netconns": 11}, {"olte": "10.215.158.120", "netconns": 93}, {"olte": "10.215.158.39", "netconns": 20}, {"olte": "10.215.158.47", "netconns": 53}, {"olte": "10.215.158.50", "netconns": 87}, {"olte": "10.215.158.61", "netconns": 36}], "moonlite_trtrp": [{"olte": "10.210.27.25", "netconns": 0}, {"olte": "10.215.158.130", "netconns": 140}, {"olte": "10.215.158.131", "netconns": 22}], "jahar_trtrp": [{"olte": "10.215.158.156", "netconns": 50}], "vidyarthiws_trtrp": [{"olte": "10.215.158.166", "netconns": 16}]}, "SUBHRA SUTRADHAR": {"(No Franchisee)": [{"olte": "10.0.228.18", "netconns": 2}, {"olte": "10.0.228.58", "netconns": 1}, {"olte": "10.215.158.2", "netconns": 9}], "matatcn_n1trp": [{"olte": "10.210.27.2", "netconns": -16}, {"olte": "10.210.27.3", "netconns": -6}, {"olte": "10.210.27.6", "netconns": 5}, {"olte": "10.210.27.7", "netconns": 22}, {"olte": "10.215.158.181", "netconns": 6}], "imanhossain_trtrp": [{"olte": "10.210.27.20", "netconns": 3}, {"olte": "10.211.158.11", "netconns": -11}, {"olte": "10.215.158.104", "netconns": -9}, {"olte": "10.215.158.152", "netconns": -2}, {"olte": "10.215.158.157", "netconns": 3}, {"olte": "10.215.158.158", "netconns": 20}, {"olte": "10.215.158.192", "netconns": 0}], "sankar_trtrp": [{"olte": "10.210.27.4", "netconns": 1}, {"olte": "10.215.158.122", "netconns": -10}, {"olte": "10.215.158.132", "netconns": 0}, {"olte": "10.215.158.96", "netconns": -2}], "binanda_trtrp": [{"olte": "10.215.158.127", "netconns": -2}], "ssmark_trtrp": [{"olte": "10.215.158.83", "netconns": -1}], "dipak_trtrp": [{"olte": "10.215.158.92", "netconns": -17}]}, "RAJU MALAKAR": {"(No Franchisee)": [{"olte": "10.0.228.234", "netconns": 2}, {"olte": "10.0.228.242", "netconns": -1}, {"olte": "10.0.228.250", "netconns": 8}, {"olte": "10.0.229.10", "netconns": 0}, {"olte": "10.0.229.18", "netconns": 3}, {"olte": "10.0.229.2", "netconns": 5}], "sanjoy_n1trp": [{"olte": "10.210.27.8", "netconns": 13}], "skynet_trtrp": [{"olte": "10.215.158.106", "netconns": -2}], "ramusarkar_n1trp": [{"olte": "10.215.158.117", "netconns": -42}], "btent_trtrp": [{"olte": "10.215.158.123", "netconns": 4}, {"olte": "10.215.158.95", "netconns": -22}], "mksaha_trtrp": [{"olte": "10.215.158.140", "netconns": 0}, {"olte": "10.215.158.70", "netconns": -2}, {"olte": "10.215.158.90", "netconns": -17}], "nalchardcn_trtrp": [{"olte": "10.215.158.149", "netconns": 26}], "abdur_trtrp": [{"olte": "10.215.158.169", "netconns": -4}, {"olte": "10.215.158.45", "netconns": -12}], "dseva_trtrp": [{"olte": "10.215.158.174", "netconns": -69}], "ananta_trtrp": [{"olte": "10.215.158.46", "netconns": 9}, {"olte": "10.215.158.87", "netconns": 1}, {"olte": "10.215.158.93", "netconns": 1}], "digitalcable_trtrp": [{"olte": "10.215.158.66", "netconns": -31}], "joygurucn_n1trp": [{"olte": "10.215.158.85", "netconns": 35}]}, "LANCHUNLUNG REMMEI": {"(No Franchisee)": [{"olte": "10.0.228.26", "netconns": 5}, {"olte": "10.0.228.34", "netconns": 1}, {"olte": "10.0.228.42", "netconns": 6}, {"olte": "10.0.228.50", "netconns": 3}, {"olte": "10.0.229.26", "netconns": 0}]}, "TANMOY DEBNATH": {"(No Franchisee)": [{"olte": "10.0.229.114", "netconns": 19}, {"olte": "10.0.229.122", "netconns": 4}, {"olte": "10.0.229.130", "netconns": 0}], "vidyarthiws_trtrp": [{"olte": "10.210.27.12", "netconns": 22}, {"olte": "10.211.158.16", "netconns": -10}, {"olte": "10.211.158.6", "netconns": -16}], "moonlite_trtrp": [{"olte": "10.211.158.8", "netconns": 29}, {"olte": "10.215.158.129", "netconns": 16}], "dcare_trtrp": [{"olte": "10.215.158.108", "netconns": 11}, {"olte": "10.215.158.124", "netconns": -8}, {"olte": "10.215.158.154", "netconns": 2}, {"olte": "10.215.158.160", "netconns": 9}], "choudhuryent_trtrp": [{"olte": "10.215.158.133", "netconns": -2}], "joyram_trtrp": [{"olte": "10.215.158.144", "netconns": 3}, {"olte": "10.215.158.84", "netconns": 2}], "subhadeep_trtrp": [{"olte": "10.215.158.80", "netconns": -23}]}, "SOUMITRA JAMATIA": {"(No Franchisee)": [{"olte": "10.0.229.154", "netconns": 0}, {"olte": "10.0.229.162", "netconns": 0}]}, "BISWAJIT JAMATIA": {"(No Franchisee)": [{"olte": "10.0.229.170", "netconns": 0}, {"olte": "10.0.229.178", "netconns": 3}, {"olte": "10.0.229.186", "netconns": 1}, {"olte": "10.0.229.194", "netconns": 2}, {"olte": "10.0.229.202", "netconns": 1}, {"olte": "10.0.229.210", "netconns": 4}, {"olte": "10.251.6.55", "netconns": -3}, {"olte": "10.251.6.56", "netconns": 2}], "pohor_trtrp": [{"olte": "10.210.27.11", "netconns": -15}, {"olte": "10.210.27.19", "netconns": 13}], "visual_trtrp": [{"olte": "10.211.158.9", "netconns": -10}, {"olte": "10.215.158.164", "netconns": 0}], "dipankar_trtrp": [{"olte": "10.215.158.114", "netconns": -8}, {"olte": "10.215.158.118", "netconns": -21}], "kamalendu_trtrp": [{"olte": "10.215.158.119", "netconns": 3}, {"olte": "10.215.158.165", "netconns": 8}], "battery_trtrp": [{"olte": "10.215.158.137", "netconns": 0}], "pinturrb_trtrp": [{"olte": "10.215.158.143", "netconns": 3}], "ramthakur_trtrp": [{"olte": "10.215.158.145", "netconns": -36}, {"olte": "10.215.158.183", "netconns": 45}], "sumanbarua_trtrp": [{"olte": "10.215.158.150", "netconns": 2}, {"olte": "10.215.158.52", "netconns": 2}], "amal_trtrp": [{"olte": "10.215.158.151", "netconns": -16}, {"olte": "10.215.158.59", "netconns": 13}], "prakash_n1trp": [{"olte": "10.215.158.170", "netconns": 9}], "binarani_trtrp": [{"olte": "10.215.158.179", "netconns": 1}], "speednet_trtrp": [{"olte": "10.215.158.180", "netconns": 0}], "sribash_trtrp": [{"olte": "10.215.158.40", "netconns": -1}], "alpha_trtrp": [{"olte": "10.215.158.49", "netconns": 2}, {"olte": "10.215.158.65", "netconns": -8}], "shriram_trtrp": [{"olte": "10.215.158.76", "netconns": -3}]}, "SUBRATA DEBNATH": {"(No Franchisee)": [{"olte": "10.0.229.34", "netconns": 3}, {"olte": "10.0.229.42", "netconns": 0}, {"olte": "10.0.229.50", "netconns": 0}, {"olte": "10.0.229.58", "netconns": 0}, {"olte": "10.0.229.66", "netconns": 9}, {"olte": "10.0.229.74", "netconns": 3}, {"olte": "10.210.27.114", "netconns": 1}], "sankar_trtrp": [{"olte": "10.211.158.5", "netconns": -29}], "rajibsa_trtrp": [{"olte": "10.215.158.110", "netconns": -5}, {"olte": "10.215.158.82", "netconns": -3}], "banich_trtrp": [{"olte": "10.215.158.139", "netconns": 7}], "badalnandi_n1trp": [{"olte": "10.215.158.175", "netconns": -6}], "sscable_trtrp": [{"olte": "10.215.158.176", "netconns": -2}, {"olte": "10.215.158.71", "netconns": -2}], "gouranga_n1trp": [{"olte": "10.215.158.178", "netconns": 0}], "goutam_trtrp": [{"olte": "10.215.158.72", "netconns": -3}], "tapas_trtrp": [{"olte": "10.215.158.73", "netconns": -7}], "alokmani_trtrp": [{"olte": "10.215.158.97", "netconns": -8}]}, "ABHIJIT ROY": {"alpha_trtrp": [{"olte": "10.210.27.15", "netconns": 1}, {"olte": "10.210.27.17", "netconns": 20}, {"olte": "10.215.158.55", "netconns": -5}, {"olte": "10.215.158.64", "netconns": 9}, {"olte": "10.215.158.69", "netconns": -4}], "sumanbarua_trtrp": [{"olte": "10.215.158.105", "netconns": -17}, {"olte": "10.215.158.78", "netconns": -15}], "pinturrb_trtrp": [{"olte": "10.215.158.113", "netconns": -6}], "battery_trtrp": [{"olte": "10.215.158.128", "netconns": 4}, {"olte": "10.215.158.136", "netconns": 7}], "ramthakur_trtrp": [{"olte": "10.215.158.142", "netconns": -2}], "visual_trtrp": [{"olte": "10.215.158.161", "netconns": 40}, {"olte": "10.215.158.162", "netconns": 18}, {"olte": "10.215.158.163", "netconns": 6}, {"olte": "10.215.158.172", "netconns": 26}], "amal_trtrp": [{"olte": "10.215.158.171", "netconns": 7}, {"olte": "10.215.158.81", "netconns": 2}], "linkt_trtrp": [{"olte": "10.215.158.51", "netconns": 1}, {"olte": "10.215.158.56", "netconns": 44}], "shriram_trtrp": [{"olte": "10.215.158.57", "netconns": -6}, {"olte": "10.215.158.58", "netconns": 3}], "kalpana_trtrp": [{"olte": "10.215.158.62", "netconns": 2}, {"olte": "10.215.158.68", "netconns": 13}], "(No Franchisee)": [{"olte": "10.251.6.51", "netconns": -26}, {"olte": "10.251.6.57", "netconns": -8}, {"olte": "10.251.6.58", "netconns": -1}]}, "Unassigned": {"(No Franchisee)": [{"olte": "10.215.158.3", "netconns": 0}]}}};
+        const bbmTotalsData = {"SAAR PHILIP MUKHIM": -113, "BANLUMLANG SANGLYNE BASAN": 89, "SANTHOSHKUMAR KSHEERASAGAR": 231, "LALAN SINGH": 135, "MAITLYNTI LYNGKHOI": 173, "BISWAJIT BAIDYA": 91, "BAKHAINBOR NONGSIEJ": 16, "BOLIN SAIKIA": 40, "SHIVUNDU VATS": 43, "RANGJOP KHARRUBON": 5, "LEONARD M MAWKHLIENG": -43, "K LALLAWMSANGA": 106, "ZOKIMA": -237, "B LALNUNSIAMA": -10, "K L LALBIAKCHAMA": -71, "CROSANGZUALA": 42, "VIJAYA BHASKAR GUDDITI": 58, "KAMLESH KUMAR YADAV": -26, "PARAMITA DEBBARMA": -15, "SHASHANK KUMAR": 552, "SUBHRA SUTRADHAR": -4, "RAJU MALAKAR": -95, "LANCHUNLUNG REMMEI": 15, "TANMOY DEBNATH": 58, "SOUMITRA JAMATIA": 0, "BISWAJIT JAMATIA": -7, "SUBRATA DEBNATH": -42, "ABHIJIT ROY": 113, "Unassigned": 0};
+        const franchiseeTotalsData = {"(No Franchisee)": 185, "prime_mlmgh": 236, "techdyrect_mlmgh": 223, "kiran_mlmgh": 7, "nongkhlaw_mlmgh": -8, "william_mlmgh": -53, "sanjiedkyn_mlmgh": -2, "ssnet_mlmgh": -75, "massar_mlmgh": 28, "ongyee_m1mgh": 369, "ready_mlmgh": -61, "tkbani_mlmgh": 24, "pczonunsanga_mzmzm": -45, "laltlanhlua_mzmzm": 20, "zohmingliana_mzmzm": -44, "vlhvision_mzmzm": -48, "hnamte_mzmzm": -23, "mmenterprise_mzmzm": 100, "lalhmangaiha_mzmzm": -20, "albert_mzmzm": -23, "ramfangzauva_mzmzm": -16, "vanlalruatpuiab_mzmzm": 22, "larlo_mzmzm": -10, "lalsawta_mzmzm": -40, "lalrimawia_mzmzm": -34, "lalrindki_mzmzm": -36, "zodingliana_mzmzm": -22, "tluangi_mzmzm": 6, "nsvcabletv_n1mzm": 18, "supriya_trtrp": -12, "pohor_trtrp": -2, "vidyarthiws_trtrp": 12, "mtsonsent_trtrp": 0, "alpha_trtrp": 15, "sarma_trtrp": 321, "matatcn_n1trp": 11, "imanhossain_trtrp": 4, "moonlite_trtrp": 207, "sankar_trtrp": -40, "sanjoy_n1trp": 13, "visual_trtrp": 80, "kallol_trtrp": -12, "sumitbiswas_trtrp": -23, "sumanbarua_trtrp": -28, "skynet_trtrp": -2, "biswanath_trtrp": 0, "dcare_trtrp": 14, "rajibsa_trtrp": -8, "pinturrb_trtrp": -3, "dipankar_trtrp": -29, "ssdigital_trtrp": -9, "ramusarkar_n1trp": -42, "kamalendu_trtrp": 11, "btent_trtrp": -18, "binanda_trtrp": -2, "battery_trtrp": 11, "choudhuryent_trtrp": -2, "banich_trtrp": 7, "mksaha_trtrp": -19, "ramthakur_trtrp": 7, "joyram_trtrp": 5, "haradhan_trtrp": 10, "nalchardcn_trtrp": 26, "amal_trtrp": 6, "jahar_trtrp": 50, "arabinda_trtrp": 0, "abdur_trtrp": -16, "prakash_n1trp": 9, "dseva_trtrp": -69, "badalnandi_n1trp": -6, "sscable_trtrp": -4, "gouranga_n1trp": 0, "binarani_trtrp": 1, "speednet_trtrp": 0, "sribash_trtrp": -1, "ananta_trtrp": 11, "linkt_trtrp": 45, "shriram_trtrp": -6, "kalpana_trtrp": 15, "digitalcable_trtrp": -31, "goutam_trtrp": -3, "tapas_trtrp": -7, "subhadeep_trtrp": -23, "ssmark_trtrp": -1, "joygurucn_n1trp": 35, "majumder_trtrp": -21, "newprab_trtrp": -36, "dipak_trtrp": -17, "alokmani_trtrp": -8};
+        const ssaBBMTotalsData = {"MGH": {"SAAR PHILIP MUKHIM": -113, "BANLUMLANG SANGLYNE BASAN": 89, "SANTHOSHKUMAR KSHEERASAGAR": 231, "LALAN SINGH": 135, "MAITLYNTI LYNGKHOI": 173, "BISWAJIT BAIDYA": 91, "BAKHAINBOR NONGSIEJ": 16, "BOLIN SAIKIA": 40, "SHIVUNDU VATS": 43, "RANGJOP KHARRUBON": 5, "LEONARD M MAWKHLIENG": -43}, "MZM": {"K LALLAWMSANGA": 106, "ZOKIMA": -237, "B LALNUNSIAMA": -10, "K L LALBIAKCHAMA": -71, "CROSANGZUALA": 42, "VIJAYA BHASKAR GUDDITI": 58}, "TRP": {"KAMLESH KUMAR YADAV": -26, "PARAMITA DEBBARMA": -15, "SHASHANK KUMAR": 552, "SUBHRA SUTRADHAR": -4, "RAJU MALAKAR": -95, "LANCHUNLUNG REMMEI": 15, "TANMOY DEBNATH": 58, "SOUMITRA JAMATIA": 0, "BISWAJIT JAMATIA": -7, "SUBRATA DEBNATH": -42, "ABHIJIT ROY": 113, "Unassigned": 0}};
+        const ssaCountsData = {"MGH": 140, "MZM": 53, "TRP": 195};
+        
+        // Get top 3 from object
+        function getTop3(obj) {
+            return Object.entries(obj)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 3);
+        }
+        
+        // Update top performers display
+        function updateTopPerformers() {
+            // Top 3 BBMs Overall
+            const topBBMs = getTop3(bbmTotalsData);
+            const bbmList = document.getElementById('topBBMsOverall');
+            bbmList.innerHTML = topBBMs.map(([name, total]) => 
+                `<li><span class="performer-name">${name.substring(0, 35)}${name.length > 35 ? '...' : ''}</span><span class="performer-value">${total}</span></li>`
+            ).join('');
+            
+            // Top 3 Franchisees Overall
+            const topFranchisees = getTop3(franchiseeTotalsData);
+            const franchiseeList = document.getElementById('topFranchiseesOverall');
+            franchiseeList.innerHTML = topFranchisees.map(([name, total]) => 
+                `<li><span class="performer-name">${name.substring(0, 35)}${name.length > 35 ? '...' : ''}</span><span class="performer-value">${total}</span></li>`
+            ).join('');
+            
+            // Top 3 BBMs by SSA
+            const ssaPerformersDiv = document.getElementById('topBBMsBySSA');
+            let ssaHtml = '';
+            for (const [ssa, bbmData] of Object.entries(ssaBBMTotalsData)) {
+                const top3 = getTop3(bbmData);
+                ssaHtml += `<div style="margin-bottom: 12px;"><strong style="color:#2c3e50;">${ssa}:</strong> `;
+                ssaHtml += top3.map(([name, total]) => 
+                    `<span style="display:inline-block; background:#ffc10720; padding:2px 8px; border-radius:15px; margin:2px; font-size:0.7rem;">${name.substring(0, 20)}${name.length > 20 ? '...' : ''} (${total})</span>`
+                ).join('');
+                ssaHtml += `</div>`;
+            }
+            ssaPerformersDiv.innerHTML = ssaHtml || '<span style="color:#6c757d;">No data available</span>';
+        }
+        
+        // Render the mind map
+        function renderMindMap() {
+            const container = document.getElementById('mindmap');
+            container.innerHTML = '';
+            
+            let totalSSA = 0;
+            let totalBBM = 0;
+            let totalFranchisee = 0;
+            let totalOLTE = 0;
+            let grandTotalNetconns = 0;
+            
+            for (const [ssa, bbmData] of Object.entries(hierarchyData)) {
+                let ssaTotal = 0;
+                let ssaOlteCount = 0;
+                let bbmCount = 0;
+                let franchiseeCount = 0;
+                
+                // Calculate SSA total and counts
+                for (const [bbm, franchiseeData] of Object.entries(bbmData)) {
+                    bbmCount++;
+                    for (const [franchisee, oltes] of Object.entries(franchiseeData)) {
+                        franchiseeCount++;
+                        for (const olte of oltes) {
+                            ssaOlteCount++;
+                            ssaTotal += olte.netconns;
+                        }
+                    }
+                }
+                
+                grandTotalNetconns += ssaTotal;
+                totalSSA++;
+                totalBBM += bbmCount;
+                totalFranchisee += franchiseeCount;
+                totalOLTE += ssaOlteCount;
+                
+                // Create SSA node
+                const ssaNode = document.createElement('div');
+                ssaNode.className = 'ssa-node';
+                ssaNode.dataset.ssa = ssa;
+                
+                const ssaHeader = document.createElement('div');
+                ssaHeader.className = 'ssa-header';
+                ssaHeader.innerHTML = `
+                    <div class="ssa-title">
+                        <span>📁 ${ssa}</span>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <span class="ssa-count">🖥️ ${ssaOlteCount} OLTEs</span>
+                            <span class="ssa-sum">💰 ${ssaTotal}</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                `;
+                
+                const bbmList = document.createElement('div');
+                bbmList.className = 'bbm-list';
+                
+                for (const [bbm, franchiseeData] of Object.entries(bbmData)) {
+                    let bbmTotal = 0;
+                    let bbmOlteCount = 0;
+                    for (const [franchisee, oltes] of Object.entries(franchiseeData)) {
+                        for (const olte of oltes) {
+                            bbmOlteCount++;
+                            bbmTotal += olte.netconns;
+                        }
+                    }
+                    
+                    const bbmNode = document.createElement('div');
+                    bbmNode.className = 'bbm-node';
+                    bbmNode.dataset.bbm = bbm;
+                    
+                    const bbmHeader = document.createElement('div');
+                    bbmHeader.className = 'bbm-header';
+                    bbmHeader.innerHTML = `
+                        <span class="bbm-name">👤 ${bbm.substring(0, 40)}${bbm.length > 40 ? '...' : ''}</span>
+                        <div style="display: flex; gap: 6px; align-items: center;">
+                            <span class="bbm-count">🖥️ ${bbmOlteCount}</span>
+                            <span class="bbm-sum">💰 ${bbmTotal}</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    `;
+                    
+                    const franchiseeList = document.createElement('div');
+                    franchiseeList.className = 'franchisee-list';
+                    
+                    for (const [franchisee, oltes] of Object.entries(franchiseeData)) {
+                        let franchiseeTotal = 0;
+                        let franchiseeOlteCount = 0;
+                        for (const olte of oltes) {
+                            franchiseeOlteCount++;
+                            franchiseeTotal += olte.netconns;
+                        }
+                        
+                        const franchiseeNode = document.createElement('div');
+                        franchiseeNode.className = 'franchisee-node';
+                        
+                        const franchiseeHeader = document.createElement('div');
+                        franchiseeHeader.className = 'franchisee-header';
+                        franchiseeHeader.innerHTML = `
+                            <span class="franchisee-name">🏢 ${franchisee.substring(0, 35)}${franchisee.length > 35 ? '...' : ''}</span>
+                            <div style="display: flex; gap: 6px; align-items: center;">
+                                <span class="franchisee-count">🖥️ ${franchiseeOlteCount}</span>
+                                <span class="franchisee-sum">💰 ${franchiseeTotal}</span>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                        `;
+                        
+                        const olteList = document.createElement('div');
+                        olteList.className = 'olte-list';
+                        
+                        // Sort OLTEs by netconns descending
+                        const sortedOltes = [...oltes].sort((a, b) => b.netconns - a.netconns);
+                        
+                        for (const olte of sortedOltes) {
+                            const olteNode = document.createElement('div');
+                            olteNode.className = 'olte-node';
+                            olteNode.innerHTML = `
+                                <span class="olte-ip">🌐 ${olte.olte}</span>
+                                <span class="olte-sum">💰 ${olte.netconns}</span>
+                            `;
+                            olteList.appendChild(olteNode);
+                        }
+                        
+                        franchiseeNode.appendChild(franchiseeHeader);
+                        franchiseeNode.appendChild(olteList);
+                        franchiseeList.appendChild(franchiseeNode);
+                        
+                        // Toggle functionality for franchisee
+                        franchiseeHeader.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            franchiseeNode.classList.toggle('collapsed');
+                            const icon = franchiseeHeader.querySelector('.toggle-icon');
+                            if (icon) icon.textContent = franchiseeNode.classList.contains('collapsed') ? '▶' : '▼';
+                        });
+                    }
+                    
+                    bbmNode.appendChild(bbmHeader);
+                    bbmNode.appendChild(franchiseeList);
+                    bbmList.appendChild(bbmNode);
+                    
+                    // Toggle functionality for BBM
+                    bbmHeader.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        bbmNode.classList.toggle('collapsed');
+                        const icon = bbmHeader.querySelector('.toggle-icon');
+                        if (icon) icon.textContent = bbmNode.classList.contains('collapsed') ? '▶' : '▼';
+                    });
+                }
+                
+                ssaNode.appendChild(ssaHeader);
+                ssaNode.appendChild(bbmList);
+                container.appendChild(ssaNode);
+                
+                // Toggle functionality for SSA
+                ssaHeader.addEventListener('click', () => {
+                    ssaNode.classList.toggle('collapsed');
+                    const icon = ssaHeader.querySelector('.toggle-icon');
+                    if (icon) icon.textContent = ssaNode.classList.contains('collapsed') ? '▶' : '▼';
+                });
+            }
+            
+            // Update stats bar
+            const statsBar = document.getElementById('statsBar');
+            statsBar.innerHTML = `
+                <div class="stat">🏷️ SSAs: <span class="stat-value">${totalSSA}</span></div>
+                <div class="stat">👥 BBMs: <span class="stat-value">${totalBBM}</span></div>
+                <div class="stat">🏢 Franchisees: <span class="stat-value">${totalFranchisee}</span></div>
+                <div class="stat">🌐 OLTEs: <span class="stat-value">${totalOLTE}</span></div>
+                <div class="stat">💰 Grand Total NETCONNS: <span class="stat-value" style="color:#28a745">${grandTotalNetconns}</span></div>
+                <div>
+                    <button class="expand-all-btn" id="expandAllBtn">▼ Expand All</button>
+                    <button class="collapse-all-btn" id="collapseAllBtn">▶ Collapse All</button>
+                </div>
+            `;
+            
+            // Add expand/collapse all functionality
+            document.getElementById('expandAllBtn').addEventListener('click', () => {
+                document.querySelectorAll('.ssa-node, .bbm-node, .franchisee-node').forEach(node => {
+                    node.classList.remove('collapsed');
+                });
+                document.querySelectorAll('.ssa-header .toggle-icon, .bbm-header .toggle-icon, .franchisee-header .toggle-icon').forEach(icon => {
+                    if (icon) icon.textContent = '▼';
+                });
+            });
+            
+            document.getElementById('collapseAllBtn').addEventListener('click', () => {
+                document.querySelectorAll('.ssa-node, .bbm-node, .franchisee-node').forEach(node => {
+                    node.classList.add('collapsed');
+                });
+                document.querySelectorAll('.ssa-header .toggle-icon, .bbm-header .toggle-icon, .franchisee-header .toggle-icon').forEach(icon => {
+                    if (icon) icon.textContent = '▶';
+                });
+            });
+        }
+        
+        // Initialize
+        updateTopPerformers();
+        renderMindMap();
+    </script>
+</body>
+</html>
